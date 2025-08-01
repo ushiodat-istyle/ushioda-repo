@@ -1,0 +1,109 @@
+# RDS SQL Database Artifact
+
+## 概要
+このリポジトリは、RDS（Amazon Relational Database Service）で使用するSQLスクリプトとデータベース定義を管理するためのアーティファクトリポジトリです。
+
+## ディレクトリ構成
+
+```
+rds-sql-db-artifact/
+├── README.md
+├── create_db_rds/         # データベース作成用SQLスクリプト
+│   ├── affiliate/
+│   ├── amazon_dsp/
+│   ├── cosme/
+│   ├── cosme_blog/
+│   ├── cosme_brand_pv/
+│   ├── cosme_embulk/
+│   ├── cosme_mbl_r/
+│   ├── cosmecomDB/
+│   ├── enqDB/
+│   ├── is_member/
+│   ├── point_program/
+│   ├── popeye/
+│   ├── products/
+│   └── wisdom/
+└── create_tbl_rds/        # テーブル作成用SQLスクリプト
+    ├── affiliate/
+    ├── amazon_dsp/
+    ├── cosme/
+    ├── cosme_blog/
+    ├── cosme_brand_pv/
+    ├── cosme_embulk/
+    ├── cosme_mbl_r/
+    ├── cosmecomDB/
+    ├── enqDB/
+    ├── is_member/
+    ├── point_program/
+    ├── popeye/
+    ├── products/
+    └── wisdom/
+```
+
+## 使用方法
+
+### データベース作成
+各プロジェクト用のデータベースを作成する場合：
+
+```sql
+-- 例：cosmeデータベースの作成
+mysql -u [username] -p -h [hostname] < create_db_rds/cosme/cosme.sql
+```
+
+### テーブル作成
+各プロジェクト用のテーブルを作成する場合：
+
+```sql
+-- 例：cosmeプロジェクトのテーブル作成
+mysql -u [username] -p -h [hostname] [database_name] < create_tbl_rds/cosme/cosme.sql
+```
+
+## 開発・運用ガイドライン
+
+### SQLスクリプトの管理
+1. **ファイル命名規則**: `{project_name}.sql`
+2. **文字エンコーディング**: UTF-8
+3. **改行コード**: LF（Unix形式）
+
+### 新しいプロジェクトの追加
+1. `create_db_rds/` および `create_tbl_rds/` 配下に新しいプロジェクトディレクトリを作成
+2. 該当するSQLスクリプトを追加
+3. このREADMEを更新
+
+### SQLスクリプトの作成規則
+- データベース作成スクリプト：`CREATE DATABASE` 文を含む
+- テーブル作成スクリプト：`CREATE TABLE` 文を含む
+- 冪等性を保つため、`IF NOT EXISTS` 句の使用を推奨
+
+## プロジェクト一覧
+
+| プロジェクト名 | 説明 |
+|---------------|------|
+| affiliate | アフィリエイト関連 |
+| amazon_dsp | Amazon DSP関連 |
+| cosme | コスメ関連メインDB |
+| cosme_blog | コスメブログ関連 |
+| cosme_brand_pv | コスメブランドPV関連 |
+| cosme_embulk | コスメEmbulk関連 |
+| cosme_mbl_r | コスメモバイル関連 |
+| cosmecomDB | コスメコミュニティDB |
+| enqDB | アンケートDB |
+| is_member | メンバー関連 |
+| point_program | ポイントプログラム関連 |
+| popeye | Popeye関連 |
+| products | 商品関連 |
+| wisdom | Wisdom関連 |
+
+## 注意事項
+
+- 本番環境での実行前に、必ずステージング環境でのテストを実施してください
+- SQLスクリプトの変更時は、必ずバックアップを取得してから実行してください
+- 機密情報（パスワード、APIキーなど）をスクリプトに含めないでください
+
+## 問い合わせ
+
+技術的な質問やサポートが必要な場合は、開発チームまでお問い合わせください。
+
+---
+
+最終更新日: 2025年7月25日
