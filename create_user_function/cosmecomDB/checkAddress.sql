@@ -1,0 +1,103 @@
+CREATE FUNCTION checkAddress(@ADDR varchar(256)) RETURNS int AS
+/*
+住所のチェック
+OK：1　NG：0
+*/
+BEGIN
+DECLARE        @FL        int
+DECLARE        @TMP1        varchar(8)
+DECLARE        @TMP2        varchar(8)
+IF DATALENGTH(@ADDR) < 10 BEGIN
+-- 10バイト未満の場合
+RETURN 0
+END
+SET @FL = 0
+SET @FL = @FL + CHARINDEX('0',@ADDR)
+SET @FL = @FL + CHARINDEX('1',@ADDR)
+SET @FL = @FL + CHARINDEX('2',@ADDR)
+SET @FL = @FL + CHARINDEX('3',@ADDR)
+SET @FL = @FL + CHARINDEX('4',@ADDR)
+SET @FL = @FL + CHARINDEX('5',@ADDR)
+SET @FL = @FL + CHARINDEX('6',@ADDR)
+SET @FL = @FL + CHARINDEX('7',@ADDR)
+SET @FL = @FL + CHARINDEX('8',@ADDR)
+SET @FL = @FL + CHARINDEX('9',@ADDR)
+-- 20100823 murayamad 誤認識のためコメントアウトする
+--        SET @FL = @FL + CHARINDEX('〇',@ADDR)
+SET @FL = @FL + CHARINDEX('一',@ADDR)
+SET @FL = @FL + CHARINDEX('二',@ADDR)
+SET @FL = @FL + CHARINDEX('三',@ADDR)
+SET @FL = @FL + CHARINDEX('四',@ADDR)
+SET @FL = @FL + CHARINDEX('五',@ADDR)
+SET @FL = @FL + CHARINDEX('六',@ADDR)
+SET @FL = @FL + CHARINDEX('七',@ADDR)
+SET @FL = @FL + CHARINDEX('八',@ADDR)
+SET @FL = @FL + CHARINDEX('九',@ADDR)
+IF @FL = 0 BEGIN
+-- 数字が入っていない場合
+RETURN 0
+END
+SET @TMP1 = RIGHT(@ADDR,1)
+SET @TMP2 = RIGHT(@ADDR,2)
+IF @TMP1 = '市' OR @TMP1 = '区' OR @TMP1 = '町' OR @TMP1 = '村' OR @TMP1 = '郡' BEGIN
+-- 市,区,町,村,郡で終わっている場合
+RETURN 0
+END
+IF @TMP2 = '丁目' BEGIN
+-- 丁目で終わっている場合
+RETURN 0
+END
+SET @FL = 0
+SET @FL = @FL + CHARINDEX('北海道',@ADDR)
+SET @FL = @FL + CHARINDEX('青森県',@ADDR)
+SET @FL = @FL + CHARINDEX('秋田県',@ADDR)
+SET @FL = @FL + CHARINDEX('山形県',@ADDR)
+SET @FL = @FL + CHARINDEX('岩手県',@ADDR)
+SET @FL = @FL + CHARINDEX('宮城県',@ADDR)
+SET @FL = @FL + CHARINDEX('福島県',@ADDR)
+SET @FL = @FL + CHARINDEX('群馬県',@ADDR)
+SET @FL = @FL + CHARINDEX('栃木県',@ADDR)
+SET @FL = @FL + CHARINDEX('埼玉県',@ADDR)
+SET @FL = @FL + CHARINDEX('茨城県',@ADDR)
+SET @FL = @FL + CHARINDEX('千葉県',@ADDR)
+SET @FL = @FL + CHARINDEX('東京都',@ADDR)
+SET @FL = @FL + CHARINDEX('神奈川県',@ADDR)
+SET @FL = @FL + CHARINDEX('山梨県',@ADDR)
+SET @FL = @FL + CHARINDEX('長野県',@ADDR)
+SET @FL = @FL + CHARINDEX('新潟県',@ADDR)
+SET @FL = @FL + CHARINDEX('富山県',@ADDR)
+SET @FL = @FL + CHARINDEX('石川県',@ADDR)
+SET @FL = @FL + CHARINDEX('福井県',@ADDR)
+SET @FL = @FL + CHARINDEX('静岡県',@ADDR)
+SET @FL = @FL + CHARINDEX('愛知県',@ADDR)
+SET @FL = @FL + CHARINDEX('岐阜県',@ADDR)
+SET @FL = @FL + CHARINDEX('三重県',@ADDR)
+SET @FL = @FL + CHARINDEX('滋賀県',@ADDR)
+SET @FL = @FL + CHARINDEX('奈良県',@ADDR)
+SET @FL = @FL + CHARINDEX('和歌山県',@ADDR)
+SET @FL = @FL + CHARINDEX('大阪府',@ADDR)
+SET @FL = @FL + CHARINDEX('京都府',@ADDR)
+SET @FL = @FL + CHARINDEX('兵庫県',@ADDR)
+SET @FL = @FL + CHARINDEX('鳥取県',@ADDR)
+SET @FL = @FL + CHARINDEX('島根県',@ADDR)
+SET @FL = @FL + CHARINDEX('岡山県',@ADDR)
+SET @FL = @FL + CHARINDEX('広島県',@ADDR)
+SET @FL = @FL + CHARINDEX('山口県',@ADDR)
+SET @FL = @FL + CHARINDEX('香川県',@ADDR)
+SET @FL = @FL + CHARINDEX('徳島県',@ADDR)
+SET @FL = @FL + CHARINDEX('愛媛県',@ADDR)
+SET @FL = @FL + CHARINDEX('高知県',@ADDR)
+SET @FL = @FL + CHARINDEX('福岡県',@ADDR)
+SET @FL = @FL + CHARINDEX('佐賀県',@ADDR)
+SET @FL = @FL + CHARINDEX('長崎県',@ADDR)
+SET @FL = @FL + CHARINDEX('熊本県',@ADDR)
+SET @FL = @FL + CHARINDEX('大分県',@ADDR)
+SET @FL = @FL + CHARINDEX('宮崎県',@ADDR)
+SET @FL = @FL + CHARINDEX('鹿児島県',@ADDR)
+SET @FL = @FL + CHARINDEX('沖縄県',@ADDR)
+IF @FL > 0 BEGIN
+-- 県名が入っている場合
+RETURN 0
+END
+RETURN 1
+END

@@ -1,0 +1,10 @@
+CREATE FUNCTION [dbo].[characterImageNameConvert](@userId INT)
+RETURNS VARCHAR(8000)
+BEGIN
+RETURN 'chara' +
+CASE
+WHEN DATALENGTH(CAST(@userId AS VARCHAR)) > 7
+THEN CAST(@userId AS VARCHAR)
+ELSE RIGHT('000000' + CAST(@userId AS VARCHAR), 7) END
++ '.jpg'
+END
