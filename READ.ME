@@ -7,37 +7,56 @@
 
 ```
 rds-sql-db-artifact/
-├── README.md
-├── create_db_rds/         # データベース作成用SQLスクリプト
-│   ├── affiliate/
-│   ├── amazon_dsp/
+├── READ.ME
+├── create_db/             # データベース作成用SQLスクリプト
+│   ├── affiliate.sql
+│   ├── amazon_dsp.sql
+│   ├── cosme.sql
+│   ├── cosme_blog.sql
+│   ├── cosme_brand_pv.sql
+│   ├── cosme_embulk.sql
+│   ├── cosme_mbl_r.sql
+│   ├── cosmecomDB.sql
+│   ├── enqDB.sql
+│   ├── is_member.sql
+│   ├── point_program.sql
+│   ├── popeye.sql
+│   ├── products.sql
+│   └── wisdom.sql
+├── create_tbl/            # テーブル作成用SQLスクリプト
+│   ├── affiliate.sql
+│   ├── amazon_dsp.sql
+│   ├── cosme.sql
+│   ├── cosme_blog.sql
+│   ├── cosme_brand_pv.sql
+│   ├── cosme_embulk.sql
+│   ├── cosme_mbl_r.sql
+│   ├── cosmecomDB.sql
+│   ├── enqDB.sql
+│   ├── is_member.sql
+│   ├── point_program.sql
+│   ├── popeye.sql
+│   ├── products.sql
+│   └── wisdom.sql
+├── create_foreign_key/    # 外部キー制約
+├── create_index/          # インデックス定義
+├── create_view/           # ビュー定義
 │   ├── cosme/
 │   ├── cosme_blog/
-│   ├── cosme_brand_pv/
+│   ├── cosme_mbl_r/
+│   ├── point_program/
+│   └── wisdom/
+├── creare_stored_procedure/ # ストアドプロシージャ
+│   ├── affiliate/
+│   ├── cosme/
+│   ├── cosme_blog/
 │   ├── cosme_embulk/
 │   ├── cosme_mbl_r/
 │   ├── cosmecomDB/
 │   ├── enqDB/
-│   ├── is_member/
-│   ├── point_program/
-│   ├── popeye/
-│   ├── products/
-│   └── wisdom/
-└── create_tbl_rds/        # テーブル作成用SQLスクリプト
-    ├── affiliate/
-    ├── amazon_dsp/
-    ├── cosme/
-    ├── cosme_blog/
-    ├── cosme_brand_pv/
-    ├── cosme_embulk/
-    ├── cosme_mbl_r/
-    ├── cosmecomDB/
-    ├── enqDB/
-    ├── is_member/
-    ├── point_program/
-    ├── popeye/
-    ├── products/
-    └── wisdom/
+│   └── point_program/
+├── create_user_function/  # ユーザー定義関数
+└── create_user_role/      # ユーザーロール定義
 ```
 
 ## 使用方法
@@ -47,7 +66,7 @@ rds-sql-db-artifact/
 
 ```sql
 -- 例：cosmeデータベースの作成
-mysql -u [username] -p -h [hostname] < create_db_rds/cosme/cosme.sql
+sqlcmd -S [server] -U [username] -P [password] -i create_db/cosme.sql
 ```
 
 ### テーブル作成
@@ -55,8 +74,32 @@ mysql -u [username] -p -h [hostname] < create_db_rds/cosme/cosme.sql
 
 ```sql
 -- 例：cosmeプロジェクトのテーブル作成
-mysql -u [username] -p -h [hostname] [database_name] < create_tbl_rds/cosme/cosme.sql
+sqlcmd -S [server] -U [username] -P [password] -d [database_name] -i create_tbl/cosme.sql
 ```
+
+### 実行順序
+DDLスクリプトは以下の順序で実行することを推奨します：
+
+#### 通常の新規構築時
+1. **データベース作成** (`create_db/`)
+2. **テーブル作成** (`create_tbl/`)
+3. **インデックス作成** (`create_index/`)
+4. **外部キー制約追加** (`create_foreign_key/`)
+5. **ビュー作成** (`create_view/`)
+6. **ユーザー定義関数作成** (`create_user_function/`)
+7. **ストアドプロシージャ作成** (`creare_stored_procedure/`)
+8. **ユーザーロール設定** (`create_user_role/`)
+
+#### DMS移行時の実行順序
+1. **データベース作成** (`create_db/`)
+2. **テーブル作成** (`create_tbl/`) - 主キーのみ
+3. **DMSフルロード実行** - データ移行
+4. **インデックス作成** (`create_index/`) - **フルロード完了後に実行**
+5. **外部キー制約追加** (`create_foreign_key/`) - **フルロード完了後に実行**
+6. **ビュー作成** (`create_view/`)
+7. **ユーザー定義関数作成** (`create_user_function/`)
+8. **ストアドプロシージャ作成** (`creare_stored_procedure/`)
+9. **ユーザーロール設定** (`create_user_role/`)
 
 ## 開発・運用ガイドライン
 
@@ -66,14 +109,32 @@ mysql -u [username] -p -h [hostname] [database_name] < create_tbl_rds/cosme/cosm
 3. **改行コード**: LF（Unix形式）
 
 ### 新しいプロジェクトの追加
-1. `create_db_rds/` および `create_tbl_rds/` 配下に新しいプロジェクトディレクトリを作成
-2. 該当するSQLスクリプトを追加
+1. `create_db/` および `create_tbl/` 配下に新しいプロジェクト用SQLファイルを追加
+2. 必要に応じて他のフォルダ（`create_index/`, `create_foreign_key/`等）にも関連ファイルを追加
 3. このREADMEを更新
 
 ### SQLスクリプトの作成規則
-- データベース作成スクリプト：`CREATE DATABASE` 文を含む
-- テーブル作成スクリプト：`CREATE TABLE` 文を含む
-- 冪等性を保つため、`IF NOT EXISTS` 句の使用を推奨
+- **データベース作成スクリプト**：`CREATE DATABASE` 文を含む
+- **テーブル作成スクリプト**：`CREATE TABLE` 文を含む
+- **インデックス**：パフォーマンス向上のため、データ投入後に作成推奨
+- **外部キー制約**：参照整合性のため、全テーブル作成後に追加推奨
+- **冪等性を保つため**、`IF NOT EXISTS` 句の使用を推奨
+
+## フォルダ構成詳細
+
+### データベース定義関連
+- **`create_db/`**: データベース作成DDL
+- **`create_tbl/`**: テーブル定義DDL（主キー含む）
+
+### 制約・インデックス関連
+- **`create_index/`**: パフォーマンス向上用インデックス定義
+- **`create_foreign_key/`**: 参照整合性制約定義
+
+### プログラマブルオブジェクト
+- **`create_view/`**: ビュー定義
+- **`create_user_function/`**: ユーザー定義関数
+- **`creare_stored_procedure/`**: ストアドプロシージャ
+- **`create_user_role/`**: ユーザーアカウント・ロール設定
 
 ## プロジェクト一覧
 
@@ -96,9 +157,27 @@ mysql -u [username] -p -h [hostname] [database_name] < create_tbl_rds/cosme/cosm
 
 ## 注意事項
 
-- 本番環境での実行前に、必ずステージング環境でのテストを実施してください
-- SQLスクリプトの変更時は、必ずバックアップを取得してから実行してください
-- 機密情報（パスワード、APIキーなど）をスクリプトに含めないでください
+### 実行環境
+- **対象DBMS**: Microsoft SQL Server（RDS for SQL Server対応）
+- **文字エンコーディング**: UTF-8
+- **改行コード**: LF（Unix形式）
+
+### 実行時の注意
+- **本番環境での実行前**に、必ずステージング環境でのテストを実施してください
+- **SQLスクリプトの変更時**は、必ずバックアップを取得してから実行してください
+- **機密情報**（パスワード、APIキーなど）をスクリプトに含めないでください
+
+### DMS移行時の重要な注意事項
+- **インデックス**と**外部キー制約**は、**DMSフルロード完了後**に実行してください
+- **移行前**にトリガーを無効化し、**移行後**に再有効化してください
+- **移行中**は参照整合性制約を無効化することでパフォーマンスが向上します
+- **フルロード完了後**に統計情報を更新してください
+
+### パフォーマンス考慮
+- **大量データ投入時**は、インデックス作成を後回しにする
+- **外部キー制約**は、データ整合性確認後に追加する
+- **統計情報更新**を定期的に実行する
+- **DMS移行時**は、非クラスター化インデックスを移行後に作成することでパフォーマンスが大幅に向上します
 
 ## 問い合わせ
 
@@ -106,4 +185,5 @@ mysql -u [username] -p -h [hostname] [database_name] < create_tbl_rds/cosme/cosm
 
 ---
 
-最終更新日: 2025年7月25日
+最終更新日: 2025年8月13日  
+更新内容: フォルダ構造の平坦化、DDL実行順序の明確化
