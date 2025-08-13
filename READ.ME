@@ -183,7 +183,43 @@ DDLスクリプトは以下の順序で実行することを推奨します：
 
 技術的な質問やサポートが必要な場合は、開発チームまでお問い合わせください。
 
+## 更新履歴
+
+### 2025年8月13日 - STG環境向けファイル構成整理
+**目的**: STG環境のDDL資材格納とファイル構成の最適化
+
+**主な変更内容**:
+1. **フォルダ構成の整理**
+   - `create_db_rds/` → `create_db/` へ名称変更
+   - `create_tbl_rds/` → `create_tbl/` へ名称変更
+   - フォルダ構造の平坦化による管理性向上
+
+2. **ファイル名の標準化**
+   - `create_foreign_key/` 配下: `foreignkey_setting_` 接頭語を削除
+   - `create_index/` 配下: `index_setting_` 接頭語を削除
+   - ファイル名をシンプル化（例: `foreignkey_setting_cosme.sql` → `cosme.sql`）
+
+3. **DDL資材の技術仕様**
+   - 資材取得日: 2025年6月13日（本番オンプレ環境から取得）
+   - DB DDLに照合順序追加: `COLLATE Japanese_XJIS_140_CI_AS_UTF8`
+   - DB DDLに互換性レベル追加: `WITH COMPATIBILITY_LEVEL = 100;`
+   - TABLE DDLからインデックスと外部キーを分離・整理
+
+4. **作業対象範囲**
+   - Phase 1（今回）: DB作成、テーブル作成、外部キー制約、インデックス定義
+   - Phase 2（今後予定）: ストアドプロシージャ、ビュー、ユーザー定義関数
+
+5. **対象データベース**
+   - affiliate, amazon_dsp, cosme, cosme_blog, cosme_brand_pv
+   - cosme_embulk, cosme_mbl_r, cosmecomDB, enqDB, is_member
+   - point_program, popeye, products, wisdom
+
+**技術的詳細**:
+- Git履歴保持のため `git mv` を使用してファイル名変更
+- STG環境用設定調整（RDS向け最適化）
+- SQL Server 2008互換性レベル（100）での動作前提
+
 ---
 
 最終更新日: 2025年8月13日  
-更新内容: フォルダ構造の平坦化、DDL実行順序の明確化
+更新内容: STG環境向けファイル構成整理（フォルダ構造平坦化、ファイル名標準化、DDL技術仕様追加）
