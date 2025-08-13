@@ -1,0 +1,1280 @@
+CREATE NONCLUSTERED INDEX [idx_auth_token] ON [dbo].[yahoo_premium_member_tokens] 
+(
+	[auth_token] ASC,
+	[auth_expires_at] ASC,
+	[deleted_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [_dta_index_vodafone_uid_user_7_643637486__K7_K9_K1_K2] ON [dbo].[vodafone_uid_user] 
+(
+	[update_date] ASC,
+	[delete_flag] ASC,
+	[user_id] ASC,
+	[uid] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_vodafone_uid_user001] ON [dbo].[vodafone_uid_user] 
+(
+	[delete_flag] ASC,
+	[uid] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_vodafone_mailaddress_001] ON [dbo].[vodafone_mailaddress] 
+(
+	[email] ASC,
+	[last_send] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_001] ON [dbo].[review_ref] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_002] ON [dbo].[review_ref] 
+(
+	[user_id] ASC,
+	[product_id] ASC,
+	[review_kind] ASC,
+	[update_date] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_003] ON [dbo].[review_ref] 
+(
+	[user_id] ASC,
+	[product_id] ASC,
+	[review_kind] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_004] ON [dbo].[review_ref] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[update_date] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_005] ON [dbo].[review_ref] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[disp_date] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_006] ON [dbo].[review_ref] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[disp_date] ASC,
+	[age] ASC,
+	[skin_id] ASC,
+	[effects1] ASC,
+	[effects2] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_007] ON [dbo].[review_ref] 
+(
+	[user_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[disp_date] ASC,
+	[age] ASC,
+	[skin_id] ASC,
+	[effects1] ASC,
+	[effects2] ASC,
+	[product_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_008] ON [dbo].[review_ref] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[disp_date] ASC,
+	[hair_type_id] ASC,
+	[hair_volume_id] ASC,
+	[buy_channel] ASC,
+	[repeat_flag] ASC,
+	[smp_flag] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_009] ON [dbo].[review_ref] 
+(
+	[user_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[disp_date] ASC,
+	[hair_type_id] ASC,
+	[hair_volume_id] ASC,
+	[buy_channel] ASC,
+	[repeat_flag] ASC,
+	[smp_flag] ASC,
+	[product_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_010] ON [dbo].[review_ref] 
+(
+	[disp_date] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_011] ON [dbo].[review_ref] 
+(
+	[update_date] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_012] ON [dbo].[review_ref] 
+(
+	[product_id] ASC,
+	[update_date] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_013] ON [dbo].[review_ref] 
+(
+	[product_id] ASC,
+	[user_id] ASC,
+	[update_date] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_ref_015] ON [dbo].[review_ref] 
+(
+	[user_id] ASC,
+	[product_id] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[recommend] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_review_ref014] ON [dbo].[review_ref] 
+(
+	[create_date] ASC,
+	[review_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_001] ON [dbo].[review] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_002] ON [dbo].[review] 
+(
+	[user_id] ASC,
+	[product_id] ASC,
+	[review_kind] ASC,
+	[update_date] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_003] ON [dbo].[review] 
+(
+	[user_id] ASC,
+	[product_id] ASC,
+	[review_kind] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_004] ON [dbo].[review] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[update_date] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_005] ON [dbo].[review] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[disp_date] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_006] ON [dbo].[review] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[disp_date] ASC,
+	[age] ASC,
+	[skin_id] ASC,
+	[effects1] ASC,
+	[effects2] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_007] ON [dbo].[review] 
+(
+	[user_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[disp_date] ASC,
+	[age] ASC,
+	[skin_id] ASC,
+	[effects1] ASC,
+	[effects2] ASC,
+	[product_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_008] ON [dbo].[review] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[disp_date] ASC,
+	[hair_type_id] ASC,
+	[hair_volume_id] ASC,
+	[buy_channel] ASC,
+	[repeat_flag] ASC,
+	[smp_flag] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_009] ON [dbo].[review] 
+(
+	[user_id] ASC,
+	[review_kind] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[disp_date] ASC,
+	[hair_type_id] ASC,
+	[hair_volume_id] ASC,
+	[buy_channel] ASC,
+	[repeat_flag] ASC,
+	[smp_flag] ASC,
+	[product_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_010] ON [dbo].[review] 
+(
+	[disp_date] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_011] ON [dbo].[review] 
+(
+	[update_date] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_review_012] ON [dbo].[review] 
+(
+	[conf_flag] ASC,
+	[update_date] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[review_kind] ASC,
+	[product_id] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_review_013] ON [dbo].[review] 
+(
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[review_kind] ASC,
+	[disp_date] ASC,
+	[user_id] ASC,
+	[review_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_review_014] ON [dbo].[review] 
+(
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[conf_flag] ASC,
+	[review_kind] ASC,
+	[update_date] ASC,
+	[user_id] ASC,
+	[product_id] ASC,
+	[review_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_review_015] ON [dbo].[review] 
+(
+	[disp_date] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[review_kind] ASC,
+	[user_id] ASC,
+	[product_id] ASC,
+	[review_id] ASC,
+	[skin_id] ASC,
+	[age] ASC,
+	[not_evaluate_flag] ASC,
+	[recommend] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_review_016] ON [dbo].[review] 
+(
+	[product_id] ASC,
+	[review_id] ASC,
+	[delete_flag] ASC,
+	[review_kind] ASC,
+	[site_id] ASC,
+	[user_id] ASC,
+	[skin_id] ASC,
+	[age] ASC,
+	[recommend] ASC,
+	[not_evaluate_flag] ASC,
+	[effects1] ASC,
+	[effects2] ASC,
+	[smp_flag] ASC,
+	[disp_date] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_review017] ON [dbo].[review] 
+(
+	[create_date] ASC,
+	[review_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [review109] ON [dbo].[review] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[disp_date] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [review110] ON [dbo].[review] 
+(
+	[product_id] ASC,
+	[review_kind] ASC,
+	[disp_date] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE UNIQUE CLUSTERED INDEX [qa_theme_question_PK] ON [dbo].[qa_theme_question] 
+(
+	[question_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE UNIQUE CLUSTERED INDEX [qa_theme_PK] ON [dbo].[qa_theme] 
+(
+	[theme_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE UNIQUE CLUSTERED INDEX [qa_respondent_PK] ON [dbo].[qa_respondent] 
+(
+	[respondent_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_qa_001] ON [dbo].[qa] 
+(
+	[theme_id] ASC,
+	[dictionary_category_id] ASC,
+	[mobile_flag] ASC,
+	[sort_id] ASC,
+	[respondent_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_mblopn_selected_total_001] ON [dbo].[mblopn_selected_total] 
+(
+	[update_date] DESC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 95) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_mblopn_selected_effect_001] ON [dbo].[mblopn_selected_effect] 
+(
+	[total_id] DESC,
+	[product_id] ASC,
+	[sort_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 95) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_mblopn_selected_channel_001] ON [dbo].[mblopn_selected_channel] 
+(
+	[total_id] DESC,
+	[product_id] ASC,
+	[sort_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 95) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [_dta_index_mblopn_payment_docomo_7_1625929014__K3_K5_K18_K7_K4_K6_K2_K1] ON [dbo].[mblopn_payment_docomo] 
+(
+	[imode_uid] ASC,
+	[status] ASC,
+	[deleted_flag] ASC,
+	[docomo_payment_end_at] ASC,
+	[payment_number] ASC,
+	[docomo_payment_at] ASC,
+	[user_id] ASC,
+	[order_number] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [_dta_index_mblopn_payment_docomo_7_1625929014__K5_K4_K3_K7_K18_K6_K2_K1] ON [dbo].[mblopn_payment_docomo] 
+(
+	[status] ASC,
+	[payment_number] ASC,
+	[imode_uid] ASC,
+	[docomo_payment_end_at] ASC,
+	[deleted_flag] ASC,
+	[docomo_payment_at] ASC,
+	[user_id] ASC,
+	[order_number] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [_dta_index_mblopn_payment_docomo_7_1625929014__K5_K4_K6] ON [dbo].[mblopn_payment_docomo] 
+(
+	[status] ASC,
+	[payment_number] ASC,
+	[docomo_payment_at] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE CLUSTERED INDEX [IX_mbl_pit003_001] ON [dbo].[mbl_pit003] 
+(
+	[product_id] ASC,
+	[point] ASC,
+	[rev_num] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 95) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_mbl_pit003_002] ON [dbo].[mbl_pit003] 
+(
+	[point] DESC,
+	[product_id] ASC,
+	[rev_num] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 95) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_maker_001] ON [dbo].[maker] 
+(
+	[maker_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_item_001] ON [dbo].[item] 
+(
+	[class_id] ASC,
+	[sort_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_item_002] ON [dbo].[item] 
+(
+	[weeklyranking_class_id] ASC,
+	[sort_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_imode_uid_user001] ON [dbo].[imode_uid_user] 
+(
+	[delete_flag] ASC,
+	[imode_uid] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_imode_mailaddress_001] ON [dbo].[imode_mailaddress] 
+(
+	[email] ASC,
+	[last_send] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [_dta_index_au_uid_user_7_307636289__K7_K9_K1_K2] ON [dbo].[au_uid_user] 
+(
+	[update_date] ASC,
+	[delete_flag] ASC,
+	[user_id] ASC,
+	[uid] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_au_uid_user001] ON [dbo].[au_uid_user] 
+(
+	[delete_flag] ASC,
+	[uid] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_au_mailaddress_001] ON [dbo].[au_mailaddress] 
+(
+	[email] ASC,
+	[last_send] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [_dta_index_au_charge_uid_7_829402174__K6_K8_K1] ON [dbo].[au_charge_uid] 
+(
+	[update_date] ASC,
+	[delete_flag] ASC,
+	[uid] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_astro_fortunetelling_001] ON [dbo].[astro_fortunetelling] 
+(
+	[sez_carry_date] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE UNIQUE NONCLUSTERED INDEX [astro_fortune_detail_fortune_id_sez_id] ON [dbo].[astro_fortune_detail] 
+(
+	[fortune_id] ASC,
+	[sez_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_bst004_001] ON [dbo].[bst004] 
+(
+	[bst004_id] ASC,
+	[num] ASC,
+	[total] ASC,
+	[point] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_bst004_002] ON [dbo].[bst004] 
+(
+	[bst004_id] ASC,
+	[update_date] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_bst008_001] ON [dbo].[bst008] 
+(
+	[create_date] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_info_001] ON [dbo].[member_info] 
+(
+	[user_id] ASC,
+	[birthday] ASC,
+	[pref_id] ASC,
+	[skin_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_info_002] ON [dbo].[member_info] 
+(
+	[user_id] ASC,
+	[taste_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_info_003] ON [dbo].[member_info] 
+(
+	[birthday] ASC,
+	[pref_id] ASC,
+	[sex] ASC,
+	[skin_id] ASC,
+	[hair_type_id] ASC,
+	[hair_volume_id] ASC,
+	[job_id] ASC,
+	[taste_id] ASC,
+	[delete_flag] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_info_004] ON [dbo].[member_info] 
+(
+	[mail_magazine] ASC,
+	[brand_info] ASC,
+	[brand_mbl_info] ASC,
+	[html_mail] ASC,
+	[favorite_mail] ASC,
+	[com_mail] ASC,
+	[mobile_mail] ASC,
+	[com_mbl_mail] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_info_005] ON [dbo].[member_info] 
+(
+	[mail_magazine] ASC,
+	[com_mail] ASC,
+	[mobile_mail] ASC,
+	[com_mbl_mail] ASC,
+	[last_send] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_info_006] ON [dbo].[member_info] 
+(
+	[skin_id] ASC,
+	[delete_flag] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_info_011] ON [dbo].[member_info] 
+(
+	[brand_info] ASC,
+	[delete_flag] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = ON, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_member_info_007] ON [dbo].[member_info] 
+(
+	[brand_info] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_member_info_008] ON [dbo].[member_info] 
+(
+	[delete_flag] ASC,
+	[com_mail] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_member_info_009] ON [dbo].[member_info] 
+(
+	[delete_flag] ASC,
+	[mobile_mail] ASC,
+	[com_mbl_mail] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_member_info_010] ON [dbo].[member_info] 
+(
+	[mobile_mail] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [for_pc] ON [dbo].[product_buyinfo] 
+(
+	[product_id] ASC
+)
+INCLUDE ( [url]) 
+WHERE ([delete_flag]=(0) AND [buy_flag]=(1) AND [mbl_buy_flag]=(0))
+WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_buyinfo_001] ON [dbo].[product_buyinfo] 
+(
+	[product_id] ASC,
+	[delete_flag] ASC,
+	[buy_flag] ASC,
+	[mbl_buy_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_buyinfo_003] ON [dbo].[product_buyinfo] 
+(
+	[delete_flag] ASC,
+	[mbl_buy_flag] ASC,
+	[product_id] ASC,
+	[mbl_url] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_prduct_item2_001] ON [dbo].[product_item2] 
+(
+	[product_id] ASC,
+	[item_id1] ASC,
+	[item_id2] ASC,
+	[item_id3] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_product_item2_002] ON [dbo].[product_item2] 
+(
+	[item_id1] ASC,
+	[item_id2] ASC,
+	[item_id3] ASC,
+	[product_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_login_001] ON [dbo].[member_login] 
+(
+	[nick_name] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_login_002] ON [dbo].[member_login] 
+(
+	[site_id] ASC,
+	[delete_flag] ASC,
+	[creater_type] ASC,
+	[domain] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_login_003] ON [dbo].[member_login] 
+(
+	[user_id] ASC,
+	[delete_flag] ASC,
+	[site_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_present_001] ON [dbo].[present] 
+(
+	[year] ASC,
+	[month] ASC,
+	[period_id] ASC,
+	[hit_flag] ASC,
+	[ocn_flag] ASC,
+	[brand_id] ASC,
+	[sort_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_payment_tracking_infos_001] ON [dbo].[payment_tracking_infos] 
+(
+	[openid] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_payment_tracking_infos_002] ON [dbo].[payment_tracking_infos] 
+(
+	[at_member_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_password_001] ON [dbo].[member_password] 
+(
+	[user_id] ASC,
+	[password] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_member_password_002] ON [dbo].[member_password] 
+(
+	[delete_flag] ASC,
+	[user_id] ASC,
+	[password] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_member_password_003] ON [dbo].[member_password] 
+(
+	[user_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_mailaddress_001] ON [dbo].[member_mailaddress] 
+(
+	[user_id] ASC,
+	[email_id] ASC,
+	[email] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_mailaddress_002] ON [dbo].[member_mailaddress] 
+(
+	[email_id] ASC,
+	[undelivered_flag] ASC,
+	[delete_flag] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_member_mailaddress] ON [dbo].[member_mailaddress] 
+(
+	[undelivered_flag] ASC,
+	[email_id] ASC,
+	[user_id] ASC,
+	[email] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_member_mailaddress_003] ON [dbo].[member_mailaddress] 
+(
+	[email_id] ASC,
+	[user_id] ASC,
+	[email] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [member_mailaddress79] ON [dbo].[member_mailaddress] 
+(
+	[email] ASC,
+	[email_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_introduction_001] ON [dbo].[member_introduction] 
+(
+	[my_cosme_update_date] ASC,
+	[update_date] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_introduction_002] ON [dbo].[member_introduction] 
+(
+	[introduction_update_date] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_introduction_003] ON [dbo].[member_introduction] 
+(
+	[my_cosme_update_date] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_introduction_004] ON [dbo].[member_introduction] 
+(
+	[update_date] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_address_001] ON [dbo].[member_address] 
+(
+	[user_id] ASC,
+	[name_kanji1] ASC,
+	[name_kanji2] ASC,
+	[name_kana1] ASC,
+	[name_kana2] ASC,
+	[zip_code1] ASC,
+	[zip_code2] ASC,
+	[pref_id] ASC,
+	[address1] ASC,
+	[address2] ASC,
+	[telephone] ASC,
+	[enqete_flag] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_heavy_seller_001] ON [dbo].[heavy_seller] 
+(
+	[carry_date] ASC,
+	[shop_id] ASC,
+	[contents_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_favoriteuser_001] ON [dbo].[member_favoriteuser] 
+(
+	[user_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_favoriteuser_002] ON [dbo].[member_favoriteuser] 
+(
+	[favorite_user] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_astro_comment_001] ON [dbo].[astro_comment] 
+(
+	[seiza_id] ASC,
+	[sez_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [brand63] ON [dbo].[brand] 
+(
+	[brand_id] ASC,
+	[brandname] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_001] ON [dbo].[brand] 
+(
+	[maker_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_002] ON [dbo].[brand] 
+(
+	[category] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_beauty_news_001] ON [dbo].[beauty_news] 
+(
+	[carry_date] ASC,
+	[news_id] ASC,
+	[brand_id] ASC,
+	[sort_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_001] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[pr_index_flag] ASC,
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_002] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[mini_pr_flag] ASC,
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_003] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[mini_pr_flag] ASC,
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[replacement_date] ASC,
+	[replacement_flag] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_004] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[buy_flag] ASC,
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_005] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[mon_flag] ASC,
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_006] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[new_flag] ASC,
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_007] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[smp_flag] ASC,
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_008] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[skincare_flag] ASC,
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_009] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[makeup_flag] ASC,
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_010] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[etc_flag] ASC,
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_011] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[pr_index_flag] ASC,
+	[mini_pr_flag] ASC,
+	[buy_flag] ASC,
+	[mon_flag] ASC,
+	[new_flag] ASC,
+	[smp_flag] ASC,
+	[skincare_flag] ASC,
+	[makeup_flag] ASC,
+	[etc_flag] ASC,
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_012] ON [dbo].[brand_pr] 
+(
+	[brand_id] ASC,
+	[brand_pr_id] ASC,
+	[paranet_brand_pr_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_brand_pr_013] ON [dbo].[brand_pr] 
+(
+	[pr_update] ASC,
+	[pr_enddate] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_favoritebrand_001] ON [dbo].[member_favoritebrand] 
+(
+	[user_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_favoritebrand_002] ON [dbo].[member_favoritebrand] 
+(
+	[favorite_brand] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_favoritebrand_003] ON [dbo].[member_favoritebrand] 
+(
+	[delete_flag] ASC,
+	[favorite_brand] ASC,
+	[user_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_favoritebrand_004] ON [dbo].[member_favoritebrand] 
+(
+	[user_id] ASC,
+	[delete_flag] ASC,
+	[favorite_brand] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_001] ON [dbo].[product] 
+(
+	[sale_date] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_002] ON [dbo].[product] 
+(
+	[brand_id] ASC,
+	[sale_date] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_003] ON [dbo].[product] 
+(
+	[brand_id] ASC,
+	[sale_date] ASC,
+	[image_update_date] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_004] ON [dbo].[product] 
+(
+	[black_flag] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_005] ON [dbo].[product] 
+(
+	[brand_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_006] ON [dbo].[product] 
+(
+	[product_id] ASC,
+	[black_flag] ASC,
+	[over_flag] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_product_007] ON [dbo].[product] 
+(
+	[delete_flag] ASC,
+	[product_id] ASC,
+	[brand_id] ASC,
+	[productname] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_product_008] ON [dbo].[product] 
+(
+	[over_flag] ASC,
+	[delete_flag] ASC,
+	[product_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IX_product_reviewcount_avg_001] ON [dbo].[product_reviewcount_avg] 
+(
+	[delete_flag] ASC,
+	[review_count] ASC,
+	[not_evaluate] ASC,
+	[product_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_pricecapacity_001] ON [dbo].[product_pricecapacity] 
+(
+	[delete_flag] ASC,
+	[product_id] ASC,
+	[price] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_heavy_sellerranking_001] ON [dbo].[heavy_sellerranking] 
+(
+	[sel_id] ASC,
+	[sort_id] ASC,
+	[rank] ASC,
+	[product_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_item_001] ON [dbo].[product_item] 
+(
+	[product_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_item_002] ON [dbo].[product_item] 
+(
+	[item_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_exp_001] ON [dbo].[product_exp] 
+(
+	[product_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_effect_001] ON [dbo].[product_effect] 
+(
+	[product_id] ASC,
+	[effects1] ASC,
+	[effects2] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_detailexistence_001] ON [dbo].[product_detailexistence] 
+(
+	[info_flag] ASC,
+	[delete_flag] ASC,
+	[product_id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [product_detailexistence67] ON [dbo].[product_detailexistence] 
+(
+	[product_id] ASC,
+	[info_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_availableinfo_001] ON [dbo].[product_availableinfo] 
+(
+	[product_id] ASC,
+	[sale_date] ASC,
+	[price1] ASC,
+	[price2] ASC,
+	[price3] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_availableinfo_002] ON [dbo].[product_availableinfo] 
+(
+	[product_id] ASC,
+	[sale_date] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_availableinfo_003] ON [dbo].[product_availableinfo] 
+(
+	[product_id] ASC,
+	[price1] ASC,
+	[price2] ASC,
+	[price3] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_additionalinfo_001] ON [dbo].[product_additionalinfo] 
+(
+	[product_id] ASC,
+	[sale_date] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_additionalinfo_002] ON [dbo].[product_additionalinfo] 
+(
+	[delete_flag] ASC,
+	[product_id] ASC,
+	[carry_date] ASC,
+	[sale_no] ASC,
+	[sale_date] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_product_additionalinfo_003] ON [dbo].[product_additionalinfo] 
+(
+	[product_id] ASC,
+	[sale_date] ASC,
+	[carry_date] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [product_additionalinfo106] ON [dbo].[product_additionalinfo] 
+(
+	[sale_date] ASC,
+	[delete_flag] ASC,
+	[carry_date] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_present_product_001] ON [dbo].[present_product] 
+(
+	[present_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_present_product_002] ON [dbo].[present_product] 
+(
+	[product_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_checkproduct_001] ON [dbo].[member_checkproduct] 
+(
+	[user_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_member_checkproduct_002] ON [dbo].[member_checkproduct] 
+(
+	[check_product] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [IDX_beauty_news_product_001] ON [dbo].[beauty_news_product] 
+(
+	[product_id] ASC,
+	[product_additional_id] ASC,
+	[delete_flag] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
