@@ -1,0 +1,9 @@
+CREATE DATABASE [affiliate]
+CONTAINMENT = NONE
+ON  PRIMARY
+( NAME = N'affiliate', FILENAME = N'D:\rdsdbdata\DATA\affiliate.mdf' , SIZE = 10MB , MAXSIZE = UNLIMITED, FILEGROWTH = 5MB)
+LOG ON
+( NAME = N'affiliate_log', FILENAME = N'D:\rdsdbdata\DATA\affiliate_log.ldf' , SIZE = 5MB , MAXSIZE = UNLIMITED, FILEGROWTH = 5MB)
+COLLATE Japanese_XJIS_140_CI_AS_UTF8
+WITH COMPATIBILITY_LEVEL = 100;
+GO
