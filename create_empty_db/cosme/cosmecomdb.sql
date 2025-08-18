@@ -1,0 +1,9 @@
+CREATE DATABASE [cosmecomdb]
+CONTAINMENT = NONE
+ON  PRIMARY
+( NAME = N'cosmecomdb', FILENAME = N'D:\rdsdbdata\DATA\cosmecomdb.mdf' , SIZE = 10MB , MAXSIZE = UNLIMITED, FILEGROWTH = 5MB)
+LOG ON
+( NAME = N'cosmecomdb_log', FILENAME = N'D:\rdsdbdata\DATA\cosmecomdb_log.ldf' , SIZE = 5MB , MAXSIZE = UNLIMITED, FILEGROWTH = 5MB)
+COLLATE Japanese_XJIS_140_CI_AS_UTF8
+WITH COMPATIBILITY_LEVEL = 100;
+GO
