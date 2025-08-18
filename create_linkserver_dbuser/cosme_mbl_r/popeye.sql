@@ -2,7 +2,7 @@ USE master; -- ログインはmasterデータベースで管理されます
 GO
 
 CREATE LOGIN [popeye_linkserver_writer]
-WITH PASSWORD = 'point_program_linkserver_writer', -- 強力なパスワードを設定してください
+WITH PASSWORD = '%QnF5t949iEW', -- 強力なパスワードを設定してください
 CHECK_POLICY = OFF,               -- パスワードポリシーを適用 (推奨)
 CHECK_EXPIRATION = OFF,           -- パスワード有効期限を適用 (推奨)
 DEFAULT_DATABASE = [popeye],       -- ログイン時のデフォルトデータベース

@@ -2,7 +2,7 @@ USE master; -- ログインはmasterデータベースで管理されます
 GO
 
 CREATE LOGIN [products_linkserver_writer]
-WITH PASSWORD = 'products_linkserver_writer', -- 強力なパスワードを設定してください
+WITH PASSWORD = 'aqa)Aac6HSQZ', -- 強力なパスワードを設定してください
 CHECK_POLICY = OFF,               -- パスワードポリシーを適用 (推奨)
 CHECK_EXPIRATION = OFF,           -- パスワード有効期限を適用 (推奨)
 DEFAULT_DATABASE = [products],       -- ログイン時のデフォルトデータベース
