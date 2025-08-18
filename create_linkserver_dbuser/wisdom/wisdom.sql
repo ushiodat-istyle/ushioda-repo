@@ -2,7 +2,7 @@ USE master; -- ログインはmasterデータベースで管理されます
 GO
 
 CREATE LOGIN [wisdom_linkserver_writer]
-WITH PASSWORD = 'wisdom_linkserver_writer', -- 強力なパスワードを設定してください
+WITH PASSWORD = 'Vf8bBiffz)rT', -- 強力なパスワードを設定してください
 CHECK_POLICY = OFF,               -- パスワードポリシーを適用 (推奨)
 CHECK_EXPIRATION = OFF,           -- パスワード有効期限を適用 (推奨)
 DEFAULT_DATABASE = [wisdom],       -- ログイン時のデフォルトデータベース
