@@ -1,0 +1,9 @@
+CREATE DATABASE [cosme_blog]
+CONTAINMENT = NONE
+ON  PRIMARY
+( NAME = N'cosme_blog', FILENAME = N'D:\rdsdbdata\DATA\cosme_blog.mdf' , SIZE = 10MB , MAXSIZE = UNLIMITED, FILEGROWTH = 5MB)
+LOG ON
+( NAME = N'cosme_blog_log', FILENAME = N'D:\rdsdbdata\DATA\cosme_blog_log.ldf' , SIZE = 5MB , MAXSIZE = UNLIMITED, FILEGROWTH = 5MB)
+COLLATE Japanese_XJIS_140_CI_AS_UTF8
+WITH COMPATIBILITY_LEVEL = 100;
+GO
